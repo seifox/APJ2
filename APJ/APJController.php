@@ -2,8 +2,13 @@
 /**
  * APJ's parent Controller
  * Controlador padre de APJ
- * Version: 2.1.2610
+ * Version: 2.1.2611
  * Author: Ricardo Seiffert
+ * Cambios en 2.1.2611: _ApjReplace() - un tag APJ:{m(0)} llegaba SIN
+ * argumento: el chequeo era if ($params) y PHP trata el string "0" como
+ * falso, así que se llamaba m() sin parámetros (ArgumentCountError atrapado,
+ * el tag quedaba vacío). Ahora es estricto: trim($params) !== ''. Encontrado
+ * en cma2 inv_maestra.html (combos Grupo/Presentación vacíos).
  * Cambios en 2.1.2610 (APJ 2.1, PHP 8.5): setFormValues() con un campo
  * 'datetime-local' en null/'' llamaba strtotime(null) (deprecado) y dejaba
  * el input en 1969-12-31T21:00:00 - ahora lo deja vacío.
@@ -621,7 +626,7 @@ class APJController
                     $allNeedle = $sNeedle . $allFunc . $eNeedle;
                     $func = substr($allFunc, 0, strpos($allFunc, '('));
                     $params = $this->getStringBetween($allFunc, '(', ')', 0);
-                    if ($params) {
+                    if (trim($params) !== '') {
                         $paramArray = array_map([$this, '_stripTagQuotes'], explode(',', $params));
                         if (count($paramArray)) {
                             array_unshift($paramArray, $func);
