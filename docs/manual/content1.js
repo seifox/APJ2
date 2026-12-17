@@ -47,6 +47,12 @@ module.exports = [
     '`APJSession`: tolera que falten `HTTP_USER_AGENT`, `REMOTE_ADDR` o `SERVER_NAME` (procesos por consola, clientes sin User-Agent).',
     '`APJModel::_values()`: tolera estructuras escritas a mano con `Extra` nulo.',
   ] },
+  { t: 'h3', x: 'APJHtmlGen 2.0.2612' },
+  { t: 'ul', items: [
+    '`text()` y todos los atributos escapan el contenido (seguridad: evita que un dato inyecte HTML o JavaScript). Las entidades ya escritas, como `&nbsp;`, se conservan.',
+    'Nuevo `html()` para HTML intencional, sin escapar, y `APJHtmlGen::escape()` para escapar un valor a mano.',
+    'Al actualizar un proyecto existente: las llamadas que pasaban HTML a `text()` (íconos, `<option>`, salida de otro generador) deben cambiarse a `html()`; si no, ese HTML se ve como texto.',
+  ] },
   { t: 'h3', x: 'jqajaj.js 2.0.7' },
   { t: 'ul', items: [
     '`APJSubmitSilent()` y `APJCallSilent()`: igual que `APJSubmit()`/`APJCall()`, pero sin el indicador de “ocupado”.',

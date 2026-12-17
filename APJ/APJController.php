@@ -4,6 +4,11 @@
  * Controlador padre de APJ
  * Version: 2.0.2611
  * Author: Ricardo Seiffert
+ * Cambios en 2.0.2611 (3): _ApjReplace() - un tag APJ:{m(0)} llegaba SIN
+ * argumento: el chequeo era if ($params) y PHP trata el string "0" como
+ * falso, así que se llamaba m() sin parámetros (ArgumentCountError atrapado,
+ * el tag quedaba vacío). Ahora es estricto: trim($params) !== ''. Encontrado
+ * en cma2 inv_maestra.html (combos Grupo/Presentación vacíos).
  * Cambios en 2.0.2611 (2): absoluteUrl() usa $this->isHttps() (método
  * protegido de APJCommon, este controlador ya usa ese trait) en vez de la
  * función global isHttps() de init.php, que se retiró - decisión
@@ -615,7 +620,7 @@ class APJController
                     $allNeedle = $sNeedle . $allFunc . $eNeedle;
                     $func = substr($allFunc, 0, strpos($allFunc, '('));
                     $params = $this->getStringBetween($allFunc, '(', ')', 0);
-                    if ($params) {
+                    if (trim($params) !== '') {
                         $paramArray = array_map([$this, '_stripTagQuotes'], explode(',', $params));
                         if (count($paramArray)) {
                             array_unshift($paramArray, $func);

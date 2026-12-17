@@ -15,3 +15,6 @@
     - jqajaj.js 2.0.7: APJSubmitSilent/APJCallSilent, diálogos con DOM propio y teclado confinado, jConfirm "No" sin callback, radios sin marcar no se envían
     - jqajaj_multi.js 2.0.7 al día con jqajaj.js; jqajaj.css autosuficiente (no depende del CSS del sitio)
     - Manual de referencia reescrito (docx + pdf), con su generador en docs/manual/
+  - Versión 2.0.2612 (dic-2026)
+    - APJHtmlGen: text() y todos los atributos escapan el contenido (htmlspecialchars, sin re-escapar entidades); nuevo html() para HTML intencional y APJHtmlGen::escape(). Al actualizar un proyecto, las llamadas que pasan HTML a text() deben pasar a html()
+    - Manual actualizado (APJHtmlGen)

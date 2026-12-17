@@ -2,7 +2,13 @@
 /**
  * Html Generator class<br>
  * Clase Generadora de Html
- * Version: 2.0.2601
+ * Version: 2.0.2612
+ *
+ * 2.0.2612 (17-dic-2026, auditoría de seguridad): text() y todos los atributos (attr(), value(), title(), onclick()...)
+ * escapan el contenido (htmlspecialchars, sin re-escapar entidades ya escritas como &nbsp; o &amp;): un dato
+ * escrito por un usuario (nombre, observación...) ya no puede inyectar HTML/JavaScript en la pantalla de otro.
+ * Para HTML intencional (íconos, <option> armados aparte, salida de otro APJHtmlGen) usar html(); literal()
+ * sigue igual (crudo, sin cerrar la etiqueta abierta).
  * Author: Ricardo Seiffert
  *
  * $gen es un recurso OPCIONAL - el controlador que lo use debe declararlo
@@ -79,7 +85,7 @@ class APJHtmlGen
         }
         $this->content .= ' ' . $attr;
         if (strlen($value)) {
-            $this->content .= '="' . $value . '"';
+            $this->content .= '="' . self::escape($value) . '"';
         }
         return $this;
     }
@@ -159,8 +165,33 @@ class APJHtmlGen
     public function text(?string $value): APJHtmlGen
     {
         $this->ensureOpeningTagIsClosed();
+        $this->content .= self::escape($value);
+        return $this;
+    }
+
+    /**
+     * Adds HTML content (NOT escaped) inside the current tag. Only for markup built by the program itself.<br>
+     * Agrega contenido HTML (SIN escapar) dentro de la etiqueta actual. Solo para HTML armado por el propio programa
+     * (íconos, <option>, salida de otro APJHtmlGen); nunca con datos escritos por usuarios sin escaparlos antes.
+     * @param string|null $value
+     * @return APJHtmlGen
+     */
+    public function html(?string $value): APJHtmlGen
+    {
+        $this->ensureOpeningTagIsClosed();
         $this->content .= $value;
         return $this;
+    }
+
+    /**
+     * Escapes a value for HTML text or attribute content, keeping existing entities (&nbsp;, &amp;...).<br>
+     * Escapa un valor para texto o atributo HTML, conservando las entidades ya escritas (&nbsp;, &amp;...).
+     * @param string|null $value
+     * @return string
+     */
+    public static function escape(?string $value): string
+    {
+        return htmlspecialchars((string)$value, ENT_QUOTES | ENT_SUBSTITUTE, 'UTF-8', false);
     }
 
     /**
